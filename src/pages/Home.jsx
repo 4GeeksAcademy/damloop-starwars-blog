@@ -1,16 +1,29 @@
-import rigoImageUrl from "../assets/img/rigo-baby.jpg";
-import useGlobalReducer from "../hooks/useGlobalReducer.jsx";
+import Card from "../components/Card.jsx";
 
-export const Home = () => {
+export const Home = ({ context }) => {
+  const { store, dispatch } = context;
 
-  const {store, dispatch} =useGlobalReducer()
+  const renderSection = (title, items, type) => (
+    <>
+      <h2 className="text-warning mt-4">{title}</h2>
+      <div className="d-flex flex-row gap-3 overflow-x-auto py-2 px-1">
+        {items.map((item) => (
+          <Card
+            key={item.uid}
+            item={item}
+            type={type}
+            dispatch={dispatch}
+          />
+        ))}
+      </div>
+    </>
+  );
 
-	return (
-		<div className="text-center mt-5">
-			<h1>Hello Rigo!!</h1>
-			<p>
-				<img src={rigoImageUrl} />
-			</p>
-		</div>
-	);
-}; 
+  return (
+    <>
+      {renderSection("Personajes", store.people, "characters")}
+      {renderSection("Planetas", store.planets, "planets")}
+      {renderSection("Vehículos", store.vehicles, "vehicles")}
+    </>
+  );
+};
