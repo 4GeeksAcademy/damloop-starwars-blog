@@ -6,39 +6,57 @@ const Navbar = () => {
   const { store, dispatch } = useContext(Context);
 
   return (
-    <nav className="navbar navbar-dark bg-dark px-3">
-      <Link to="/" className="navbar-brand text-warning fw-bold">
+    <nav className="navbar px-3">
+      <Link to="/" className="navbar-brand fw-bold">
         StarWars Blog
       </Link>
 
-      <div className="dropdown">
+      <div className="d-flex align-items-center gap-3">
         <button
-          className="btn btn-warning dropdown-toggle"
-          type="button"
-          data-bs-toggle="dropdown"
+          className="btn btn-sm btn-outline-info"
+          onClick={() => dispatch({ type: "NEXT_THEME" })}
         >
-          Favoritos ({store.favorites.length})
+          Tema: {store.theme.toUpperCase()}
         </button>
 
-        <ul className="dropdown-menu dropdown-menu-end">
-          {store.favorites.length === 0 && (
-            <li className="dropdown-item text-muted">Vacío</li>
-          )}
+        <div className="dropdown">
+          <button
+            className="btn btn-warning dropdown-toggle"
+            type="button"
+            data-bs-toggle="dropdown"
+          >
+            Favoritos ({store.favorites.length})
+          </button>
 
-          {store.favorites.map((fav, i) => (
-            <li key={i} className="dropdown-item d-flex justify-content-between">
-              {fav}
-              <button
-                className="btn btn-sm btn-danger"
-                onClick={() =>
-                  dispatch({ type: "REMOVE_FAVORITE", payload: fav })
-                }
+          <ul className="dropdown-menu dropdown-menu-end">
+            {store.favorites.length === 0 && (
+              <li className="dropdown-item text-muted">Vacío</li>
+            )}
+
+            {store.favorites.map((fav, i) => (
+              <li
+                key={i}
+                className="dropdown-item d-flex justify-content-between align-items-center"
               >
-                X
-              </button>
-            </li>
-          ))}
-        </ul>
+                <Link
+                  to={`/single/${fav.type}/${fav.uid}`}
+                  className="text-decoration-none"
+                >
+                  {fav.name}
+                </Link>
+
+                <button
+                  className="btn btn-sm btn-danger"
+                  onClick={() =>
+                    dispatch({ type: "REMOVE_FAVORITE", payload: fav })
+                  }
+                >
+                  X
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </nav>
   );

@@ -1,42 +1,38 @@
 import { Link } from "react-router-dom";
 
 const Card = ({ item, type, dispatch }) => {
-  const imgType = type === "characters" ? "characters" : type;
-  const imgURL = `https://starwars-visualguide.com/assets/img/${imgType}/${item.uid}.jpg`;
+  const imgURL = `https://raw.githubusercontent.com/tbone849/star-wars-guide/master/build/assets/img/${type}/${item.uid}.jpg`;
 
   return (
-    <div className="card bg-dark text-white" style={{ minWidth: "250px" }}>
+    <div className="card border-0 shadow-sm">
       <img
         src={imgURL}
         alt={item.name}
         className="card-img-top"
         onError={(e) =>
           (e.target.src =
-            "https://starwars-visualguide.com/assets/img/placeholder.jpg")
+            "https://raw.githubusercontent.com/tbone849/star-wars-guide/master/build/assets/img/placeholder.jpg")
         }
       />
-      <div className="card-body">
-        <h5 className="card-title">{item.name}</h5>
-        {type === "characters" && (
-          <>
-            <p className="card-text">Género: {item.gender}</p>
-            <p className="card-text">Pelo: {item.hair_color}</p>
-            <p className="card-text">Ojos: {item.eye_color}</p>
-          </>
-        )}
-        <div className="d-flex justify-content-between">
+
+      <div className="card-body text-center">
+        <h5 className="card-title fw-semibold">{item.name}</h5>
+
+        <div className="d-flex justify-content-center gap-2 mt-3">
           <Link
-            to={`/single/${item.uid}`}
-            state={{ type }}
+            to={`/single/${type}/${item.uid}`}
             className="btn btn-outline-info btn-sm"
           >
-            Learn more!
+            Databank
           </Link>
 
           <button
             className="btn btn-outline-warning btn-sm"
             onClick={() =>
-              dispatch({ type: "ADD_FAVORITE", payload: item.name })
+              dispatch({
+                type: "ADD_FAVORITE",
+                payload: { uid: item.uid, name: item.name, type },
+              })
             }
           >
             ❤️

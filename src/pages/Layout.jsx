@@ -5,25 +5,12 @@ import Footer from "../components/Footer.jsx";
 import ScrollToTop from "../components/ScrollToTop.jsx";
 
 export const Layout = ({ context }) => {
-  const { dispatch } = context;
+  const { store } = context;
 
   useEffect(() => {
-    const loadData = async () => {
-      const endpoints = [
-        { key: "people", url: "https://www.swapi.tech/api/people" },
-        { key: "planets", url: "https://www.swapi.tech/api/planets" },
-        { key: "vehicles", url: "https://www.swapi.tech/api/vehicles" },
-      ];
-
-      for (let ep of endpoints) {
-        const res = await fetch(ep.url);
-        const json = await res.json();
-        dispatch({ type: "SET_DATA", payload: { key: ep.key, data: json.results } });
-      }
-    };
-
-    loadData();
-  }, [dispatch]);
+    document.body.className = "";
+    document.body.classList.add(`theme-${store.theme}`);
+  }, [store.theme]);
 
   return (
     <>
