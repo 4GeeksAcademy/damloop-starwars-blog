@@ -33,13 +33,13 @@ const Navbar = () => {
               <li className="dropdown-item text-muted">Vacío</li>
             )}
 
-            {store.favorites.map((fav, i) => (
+            {store.favorites.map((fav) => (
               <li
-                key={i}
+                key={`${fav.type}-${fav.uid}`}
                 className="dropdown-item d-flex justify-content-between align-items-center"
               >
                 <Link
-                  to={`/single/${fav.type}/${fav.uid}`}
+                  to={`/${fav.type}/${fav.uid}`}
                   className="text-decoration-none"
                 >
                   {fav.name}
@@ -48,8 +48,9 @@ const Navbar = () => {
                 <button
                   className="btn btn-sm btn-danger"
                   onClick={() =>
-                    dispatch({ type: "REMOVE_FAVORITE", payload: fav })
+                    dispatch({ type: "REMOVE_FAVORITE", payload: { uid: fav.uid, type: fav.type } })
                   }
+                  aria-label={`Quitar ${fav.name} de favoritos`}
                 >
                   X
                 </button>

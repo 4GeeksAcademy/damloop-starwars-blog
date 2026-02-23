@@ -12,8 +12,8 @@ const Root = () => {
   return (
     <Provider>
       <Context.Consumer>
-        {({ store, dispatch }) => (
-          <RouterProvider router={router({ store, dispatch })} />
+        {({ store, dispatch, loadData }) => (
+          <RouterProvider router={router({ store, dispatch, loadData })} />
         )}
       </Context.Consumer>
     </Provider>
