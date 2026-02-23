@@ -3,6 +3,11 @@ import { createContext, useReducer, useEffect } from "react";
 export const Context = createContext();
 
 const themes = ["jedi", "sith", "mando", "imperio", "rebelde", "holograma"];
+const SWAPI_ENDPOINTS = [
+  { key: "people", url: "https://www.swapi.tech/api/people" },
+  { key: "planets", url: "https://www.swapi.tech/api/planets" },
+  { key: "vehicles", url: "https://www.swapi.tech/api/vehicles" },
+];
 
 const initialState = {
   people: [],
@@ -10,10 +15,18 @@ const initialState = {
   vehicles: [],
   favorites: [],
   theme: "jedi",
+  loading: true,
+  error: null,
 };
 
 function reducer(state, action) {
   switch (action.type) {
+    case "SET_LOADING":
+      return { ...state, loading: action.payload };
+
+    case "SET_ERROR":
+      return { ...state, error: action.payload };
+
     case "SET_DATA":
       return { ...state, [action.payload.key]: action.payload.data };
 
@@ -49,30 +62,48 @@ function reducer(state, action) {
 export const Provider = ({ children }) => {
   const [store, dispatch] = useReducer(reducer, initialState);
 
-  // ⭐ CARGA AUTOMÁTICA DE DATOS
-  useEffect(() => {
-    const loadData = async () => {
-      const endpoints = [
-        { key: "people", url: "https://www.swapi.tech/api/people" },
-        { key: "planets", url: "https://www.swapi.tech/api/planets" },
-        { key: "vehicles", url: "https://www.swapi.tech/api/vehicles" },
-      ];
+  const loadData = async () => {
+    dispatch({ type: "SET_LOADING", payload: true });
+    dispatch({ type: "SET_ERROR", payload: null });
 
-      for (const ep of endpoints) {
-        const res = await fetch(ep.url);
-        const json = await res.json();
+    try {
+      const categoryData = await Promise.all(
+        SWAPI_ENDPOINTS.map(async (endpoint) => {
+          const response = await fetch(endpoint.url);
+
+          if (!response.ok) {
+            throw new Error(`No se pudo cargar ${endpoint.key}.`);
+          }
+
+          const payload = await response.json();
+          const results = Array.isArray(payload.results) ? payload.results : [];
+
+          return { key: endpoint.key, data: results };
+        })
+      );
+
+      categoryData.forEach((category) => {
         dispatch({
           type: "SET_DATA",
-          payload: { key: ep.key, data: json.results },
+          payload: category,
         });
-      }
-    };
+      });
+    } catch (error) {
+      dispatch({
+        type: "SET_ERROR",
+        payload: error.message || "Error cargando datos de Star Wars.",
+      });
+    } finally {
+      dispatch({ type: "SET_LOADING", payload: false });
+    }
+  };
 
+  useEffect(() => {
     loadData();
   }, []);
 
   return (
-    <Context.Provider value={{ store, dispatch }}>
+    <Context.Provider value={{ store, dispatch, loadData }}>
       {children}
     </Context.Provider>
   );

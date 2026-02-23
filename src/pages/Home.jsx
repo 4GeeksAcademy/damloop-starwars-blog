@@ -1,8 +1,9 @@
 import { useState } from "react";
 import Card from "../components/Card.jsx";
+import Loader from "../components/Loader.jsx";
 
 const Home = ({ context }) => {
-  const { store, dispatch } = context;
+  const { store, dispatch, loadData } = context;
 
   const [query, setQuery] = useState("");
   const [pagePeople, setPagePeople] = useState(1);
@@ -30,11 +31,24 @@ const Home = ({ context }) => {
         <h2 className="section-title mb-3">{title}</h2>
 
         <div className="row g-4">
-          {pageItems.map((item) => (
-            <div key={item.uid} className="col-6 col-md-4 col-lg-3">
-              <Card item={item} type={type} dispatch={dispatch} />
+          {pageItems.length > 0 ? (
+            pageItems.map((item) => (
+              <div key={item.uid} className="col-6 col-md-4 col-lg-3">
+                <Card
+                  item={item}
+                  type={type}
+                  dispatch={dispatch}
+                  favorites={store.favorites}
+                />
+              </div>
+            ))
+          ) : (
+            <div className="col-12">
+              <div className="alert alert-secondary mb-0">
+                No hay resultados en esta categoria.
+              </div>
             </div>
-          ))}
+          )}
         </div>
 
         {filtered.length > pageSize && (
@@ -61,6 +75,21 @@ const Home = ({ context }) => {
       </div>
     );
   };
+
+  if (store.loading) {
+    return <Loader text="Cargando personajes, planetas y vehiculos..." />;
+  }
+
+  if (store.error) {
+    return (
+      <div className="alert alert-danger d-flex justify-content-between align-items-center mt-4">
+        <span>{store.error}</span>
+        <button type="button" className="btn btn-outline-danger btn-sm" onClick={loadData}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
 
   return (
     <>

@@ -8,7 +8,7 @@ export const router = (context) =>
     createRoutesFromElements(
       <Route path="/" element={<Layout context={context} />}>
         <Route index element={<Home context={context} />} />
-        <Route path="single/:type/:uid" element={<Single context={context} />} />
+        <Route path=":type/:uid" element={<Single context={context} />} />
       </Route>
     )
   );
