@@ -1,6 +1,6 @@
 const Footer = () => (
-  <footer className="text-center text-white py-4 bg-dark mt-5">
-    <p>Made with ❤️ by Damián</p>
+  <footer className="app-footer text-center py-4 mt-auto">
+    <p className="mb-0">Made with love by Damian</p>
   </footer>
 );
 
