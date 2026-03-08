@@ -1,216 +1,296 @@
-/* ================================
-   BASE
-================================ */
+:root {
+  --bg: #0b1220;
+  --surface: rgba(11, 18, 32, 0.72);
+  --surface-strong: rgba(11, 18, 32, 0.92);
+  --border: rgba(255, 255, 255, 0.12);
+  --text: #f8f9fa;
+  --text-muted: #c7d0dc;
+  --accent: #f7d354;
+  --accent-contrast: #141414;
+  --shadow: rgba(0, 0, 0, 0.22);
+}
 
 body {
   margin: 0;
   padding: 0;
+  min-height: 100vh;
   font-family: "Inter", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
   transition: background 0.3s ease, color 0.3s ease;
 }
 
-.navbar {
-  backdrop-filter: blur(10px);
+#root {
+  min-height: 100vh;
 }
 
-.card {
-  border-radius: 14px;
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-shell {
+  flex: 1;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.app-navbar {
+  backdrop-filter: blur(12px);
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 18px 40px -28px var(--shadow);
+}
+
+.app-brand,
+.app-brand:hover {
+  color: var(--text);
+}
+
+.app-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+}
+
+.hero-panel,
+.status-panel,
+.search-panel,
+.detail-panel,
+.empty-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  box-shadow: 0 24px 50px -32px var(--shadow);
+}
+
+.hero-panel,
+.detail-panel,
+.search-panel {
+  padding: 1.5rem;
+}
+
+.status-panel,
+.empty-panel {
+  padding: 1rem 1.25rem;
+}
+
+.eyebrow {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.section-title,
+.card-title,
+.detail-value,
+.app-brand {
+  color: var(--text);
+}
+
+.text-light-emphasis,
+.detail-label,
+.card-text,
+.status-panel p:last-child {
+  color: var(--text-muted) !important;
+}
+
+.form-control,
+.form-control:focus {
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid transparent;
+  box-shadow: none;
+}
+
+.resource-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.resource-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 22px;
   overflow: hidden;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.card:hover {
+.resource-card:hover {
   transform: translateY(-4px);
+  box-shadow: 0 24px 50px -32px var(--shadow);
 }
 
-.card-img-top {
-  height: 230px;
+.card-media,
+.detail-media {
+  width: 100%;
   object-fit: cover;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.pagination-controls {
+.card-media {
+  aspect-ratio: 16 / 10;
+}
+
+.detail-media {
+  aspect-ratio: 4 / 3;
+}
+
+.favorites-menu {
+  min-width: 22rem;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 18px;
+}
+
+.favorites-menu .dropdown-item,
+.favorites-menu .dropdown-item-text {
+  white-space: normal;
+}
+
+.detail-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1rem;
+}
+
+.highlight-chip,
+.detail-stat {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1rem;
+}
+
+.highlight-chip {
   display: flex;
-  justify-content: center;
-  gap: 12px;
-  margin-top: 1rem;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
-/* ================================
-   1. MODO JEDI
-================================ */
+.btn-outline-light {
+  border-color: var(--border);
+  color: var(--text);
+}
+
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-outline-warning,
+.btn-outline-warning:hover,
+.btn-warning,
+.btn-warning:hover,
+.text-warning {
+  color: var(--accent) !important;
+}
+
+.btn-warning,
+.btn-warning:hover {
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.btn-outline-warning {
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.btn-outline-warning:hover {
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+
+.badge.text-bg-dark {
+  background: var(--surface-strong) !important;
+  color: var(--text) !important;
+}
 
 body.theme-jedi {
-  background: #e8e3dd;
-  color: #3b2f26;
+  --bg: #e8e3dd;
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-strong: rgba(247, 243, 239, 0.96);
+  --border: rgba(122, 95, 67, 0.15);
+  --text: #31261d;
+  --text-muted: #66584c;
+  --accent: #7a5f43;
+  --accent-contrast: #ffffff;
+  --shadow: rgba(122, 95, 67, 0.18);
 }
-
-body.theme-jedi .navbar {
-  background: rgba(255, 255, 255, 0.85) !important;
-  border-bottom: 1px solid #d6cfc7;
-}
-
-body.theme-jedi .card {
-  background: #f7f3ef;
-  border: 1px solid #d6cfc7;
-  box-shadow: 0 4px 12px rgba(122, 95, 67, 0.15);
-}
-
-body.theme-jedi .btn-outline-info {
-  border-color: #7a5f43;
-  color: #7a5f43;
-}
-
-body.theme-jedi .btn-outline-info:hover {
-  background: #7a5f43;
-  color: #fff;
-}
-
-/* ================================
-   2. MODO SITH
-================================ */
 
 body.theme-sith {
-  background: #0a0a0a;
-  color: #e6e6e6;
+  --bg: #0a0a0a;
+  --surface: rgba(20, 20, 20, 0.86);
+  --surface-strong: rgba(28, 28, 28, 0.96);
+  --border: rgba(215, 38, 56, 0.18);
+  --text: #f5f1f2;
+  --text-muted: #d1c5c6;
+  --accent: #d72638;
+  --accent-contrast: #ffffff;
+  --shadow: rgba(215, 38, 56, 0.24);
 }
-
-body.theme-sith .navbar {
-  background: rgba(10, 10, 10, 0.9) !important;
-  border-bottom: 1px solid #1f1f1f;
-}
-
-body.theme-sith .card {
-  background: #141414;
-  border: 1px solid #1f1f1f;
-  box-shadow: 0 4px 12px rgba(215, 38, 56, 0.15);
-}
-
-body.theme-sith .btn-outline-info {
-  border-color: #d72638;
-  color: #d72638;
-}
-
-body.theme-sith .btn-outline-info:hover {
-  background: #d72638;
-  color: #000;
-}
-
-/* ================================
-   3. MODO MANDALORIANO
-================================ */
 
 body.theme-mando {
-  background: #d7c7a3;
-  color: #3a2f22;
+  --bg: #d7c7a3;
+  --surface: rgba(240, 230, 216, 0.88);
+  --surface-strong: rgba(247, 241, 231, 0.96);
+  --border: rgba(107, 79, 58, 0.16);
+  --text: #34271b;
+  --text-muted: #665748;
+  --accent: #6b4f3a;
+  --accent-contrast: #ffffff;
+  --shadow: rgba(75, 75, 75, 0.2);
 }
-
-body.theme-mando .navbar {
-  background: rgba(200, 190, 170, 0.85) !important;
-  border-bottom: 1px solid #b8a98f;
-}
-
-body.theme-mando .card {
-  background: #f0e6d8;
-  border: 1px solid #b8a98f;
-  box-shadow: 0 4px 12px rgba(75, 75, 75, 0.2);
-}
-
-body.theme-mando .btn-outline-info {
-  border-color: #6b4f3a;
-  color: #6b4f3a;
-}
-
-body.theme-mando .btn-outline-info:hover {
-  background: #6b4f3a;
-  color: #fff;
-}
-
-/* ================================
-   4. MODO IMPERIO
-================================ */
 
 body.theme-imperio {
-  background: #0b0b0b;
-  color: #e5e5e5;
+  --bg: #0b0b0b;
+  --surface: rgba(26, 26, 26, 0.88);
+  --surface-strong: rgba(36, 36, 36, 0.96);
+  --border: rgba(193, 18, 31, 0.2);
+  --text: #f0f0f0;
+  --text-muted: #cfcfcf;
+  --accent: #c1121f;
+  --accent-contrast: #ffffff;
+  --shadow: rgba(193, 18, 31, 0.24);
 }
-
-body.theme-imperio .navbar {
-  background: rgba(20, 20, 20, 0.9) !important;
-  border-bottom: 1px solid #2e2e2e;
-}
-
-body.theme-imperio .card {
-  background: #1a1a1a;
-  border: 1px solid #2e2e2e;
-  box-shadow: 0 4px 12px rgba(193, 18, 31, 0.2);
-}
-
-body.theme-imperio .btn-outline-info {
-  border-color: #c1121f;
-  color: #c1121f;
-}
-
-body.theme-imperio .btn-outline-info:hover {
-  background: #c1121f;
-  color: #fff;
-}
-
-/* ================================
-   5. MODO REBELDE
-================================ */
 
 body.theme-rebelde {
-  background: #f2f2f2;
-  color: #1a1a1a;
+  --bg: #f2f2f2;
+  --surface: rgba(255, 255, 255, 0.9);
+  --surface-strong: rgba(255, 255, 255, 0.97);
+  --border: rgba(255, 106, 0, 0.14);
+  --text: #1d1d1d;
+  --text-muted: #5f5f5f;
+  --accent: #ff6a00;
+  --accent-contrast: #ffffff;
+  --shadow: rgba(255, 106, 0, 0.2);
 }
-
-body.theme-rebelde .navbar {
-  background: rgba(255, 255, 255, 0.9) !important;
-  border-bottom: 1px solid #d9d9d9;
-}
-
-body.theme-rebelde .card {
-  background: #ffffff;
-  border: 1px solid #d9d9d9;
-  box-shadow: 0 4px 12px rgba(255, 106, 0, 0.2);
-}
-
-body.theme-rebelde .btn-outline-info {
-  border-color: #ff6a00;
-  color: #ff6a00;
-}
-
-body.theme-rebelde .btn-outline-info:hover {
-  background: #ff6a00;
-  color: #fff;
-}
-
-/* ================================
-   6. MODO HOLOGRAMA AZUL
-================================ */
 
 body.theme-holograma {
-  background: #000a14;
-  color: #8fd6ff;
+  --bg: #000a14;
+  --surface: rgba(0, 26, 51, 0.84);
+  --surface-strong: rgba(0, 30, 58, 0.96);
+  --border: rgba(77, 184, 255, 0.2);
+  --text: #e4f7ff;
+  --text-muted: #a7d8ef;
+  --accent: #4db8ff;
+  --accent-contrast: #001520;
+  --shadow: rgba(0, 229, 255, 0.25);
 }
 
-body.theme-holograma .navbar {
-  background: rgba(0, 20, 40, 0.8) !important;
-  border-bottom: 1px solid #003f66;
-}
+@media (max-width: 768px) {
+  .page-shell {
+    padding-top: 1.25rem;
+    padding-bottom: 2rem;
+  }
 
-body.theme-holograma .card {
-  background: #001a33;
-  border: 1px solid #003f66;
-  box-shadow: 0 4px 12px rgba(0, 229, 255, 0.25);
-}
+  .hero-panel,
+  .detail-panel,
+  .search-panel {
+    padding: 1.25rem;
+  }
 
-body.theme-holograma .btn-outline-info {
-  border-color: #4db8ff;
-  color: #4db8ff;
-}
-
-body.theme-holograma .btn-outline-info:hover {
-  background: #4db8ff;
-  color: #000;
+  .favorites-menu {
+    min-width: 18rem;
+  }
 }
